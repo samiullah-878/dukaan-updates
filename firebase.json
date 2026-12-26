@@ -1,7 +1,7 @@
 {
  "hosting": [
   {
-   "site": "asaan-dukaan",
+   "site": "asaan-dukaan-pk",
    "public": "gate",
    "ignore": [
     "firebase.json",

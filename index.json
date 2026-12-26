@@ -1,9 +1,9 @@
 [
  {
   "a": "garments",
-  "v": "1.6.0",
-  "h": "86485342280fe013ec40001e1ff85add7d656424e61c563374695675cc1e6b46",
-  "f": "garments-1.6.0.json",
-  "note": "Ek software sab dukanon ke liye · mulazim malik ki ijazat se · roz ka backup folder"
+  "v": "1.7.0",
+  "h": "f1d14a1255201be037c87ce68096145558228ff473a88d04a8a5268eba89569a",
+  "f": "garments-1.7.0.json",
+  "note": "Nayi Sale screen: poori screen par fit · ⋮ mein sab chips · item ek hi line mein (10 tak ek screen par) · Minus = wapas wali item total se kam · hisaab hamesha saamne"
  }
 ]

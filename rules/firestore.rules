@@ -1,0 +1,89 @@
+rules_version = '2';
+// DUKAAN SOFTWARE — Firestore rules v1.1
+// Har dukaan apne khane mein band hai: us khane mein sirf woh ghus sakta hai jis ka naam members mein ho.
+// Software ka malik (sirf EK login) dukaan bana / band kar sakta hai, magar kisi dukaan ki sale, items ya hisaab NAHI parh sakta.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function malik() { return signed() && request.auth.uid == 'SbaO9ocIq2Q6W0oR0kznjKc5LEQ2'; }
+    // nayi dukaan / naya password: malik ne password abhi (15 min mein) likha ho — khula phone uthane wala nahi bana sakta
+    function fresh() { return malik() && request.auth.token.auth_time * 1000 > request.time.toMillis() - 900000; }
+
+    // malik ka apna register: phone, fees (dukaan wale nahi dekh sakte)
+    match /crm/{shop} { allow read, write: if malik(); }
+
+    match /shops/{shop} {
+      function mem() { return get(/databases/$(database)/documents/shops/$(shop)/members/$(request.auth.uid)).data; }
+      function inShop() { return signed() && exists(/databases/$(database)/documents/shops/$(shop)/members/$(request.auth.uid)); }
+      function owner() { return signed() && mem().r == 'owner'; }
+      // fees ka taala: band dukaan parh sakti hai, likh nahi sakti
+      function on() { return get(/databases/$(database)/documents/shops/$(shop)).data.st == 'on'; }
+
+      allow get: if malik() || inShop();
+      allow create: if fresh() && request.resource.data.st in ['on', 'off'];
+      allow update: if malik() && request.resource.data.st in ['on', 'off'];
+
+      match /members/{uid} {
+        allow get: if signed() && request.auth.uid == uid;
+        allow list: if owner();
+        allow create: if (fresh() && request.resource.data.r == 'owner')
+          || (owner() && on() && uid != request.auth.uid && request.resource.data.r == 'staff'
+              && request.resource.data.keys().hasOnly(['r', 'n', 'at']) && request.resource.data.n is string && request.resource.data.n.size() <= 40);
+        allow delete: if (fresh() && resource.data.r == 'owner') || (owner() && resource.data.r == 'staff');
+      }
+
+      // mulazim ki darkhwast: sirf apni, chhoti si; faisla malik (dukaan wala) karta hai
+      match /ask/{uid} {
+        allow get: if (signed() && request.auth.uid == uid) || owner();
+        allow list: if owner();
+        allow create, update: if signed() && request.auth.uid == uid && on()
+          && request.resource.data.keys().hasOnly(['n', 'c', 'at']) && request.resource.data.n is string && request.resource.data.n.size() <= 40
+          && request.resource.data.c is string && request.resource.data.c.matches('[0-9]{4}') && request.resource.data.at is int;
+        allow delete: if (signed() && request.auth.uid == uid) || owner();
+      }
+
+      match /items/{id} {
+        allow read: if inShop();
+        allow create, delete: if owner() && on();
+        allow update: if on() && (owner() || (inShop() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['variants', 'stock', 'updatedAt'])));
+      }
+      match /categories/{id} {
+        allow read: if inShop();
+        allow write: if owner() && on();
+      }
+      match /sales/{id} {
+        allow read: if inShop();
+        allow create: if inShop() && on() && request.resource.data.by == request.auth.uid && request.resource.data.no is int
+          && request.resource.data.total is number && request.resource.data.lines is list && request.resource.data.lines.size() <= 300
+          && request.resource.data.date is string && request.resource.data.date.matches('20[0-9]{2}-[0-9]{2}-[0-9]{2}');
+        allow delete: if owner() && on();
+      }
+      // khata: naam / baqaya dukaan ke log dekhte hain (udhaar bill ke liye); hisaab ki lines sirf dukaan ka malik
+      match /parties/{id} {
+        allow read: if inShop();
+        allow create, delete: if owner() && on();
+        allow update: if on() && (owner() || (inShop() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bal', 'updatedAt']) && request.resource.data.bal is number));
+      }
+      match /ledger/{id} {
+        allow read: if owner();
+        allow create: if inShop() && on() && request.resource.data.by == request.auth.uid && request.resource.data.amt is number
+          && request.resource.data.pid is string && (owner() || request.resource.data.k == 'bill');
+        allow update, delete: if owner() && on();
+      }
+      match /days/{ym} { allow read, write: if owner(); }
+      match /config/{id} {
+        allow read: if inShop() && id in ['shop', 'counter', 'barcode'];
+        allow create: if (id == 'shop' && fresh()) || (owner() && on() && id in ['shop', 'counter', 'barcode'])
+          || (inShop() && on() && id == 'counter' && request.resource.data.keys().hasOnly(['sale']) && request.resource.data.sale == 1);
+        allow update: if (owner() && on() && id in ['shop', 'counter', 'barcode'])
+          || (inShop() && on() && id == 'counter' && request.resource.data.keys().hasOnly(['sale']) && request.resource.data.sale == resource.data.sale + 1);
+      }
+      // sirf version aur aakhri istemal — yehi ek cheez malik ke panel ko nazar aati hai
+      match /info/{id} {
+        allow get: if id == 'use' && (malik() || inShop());
+        allow create, update: if id == 'use' && inShop() && request.resource.data.keys().hasOnly(['v', 'at'])
+          && request.resource.data.v is string && request.resource.data.v.size() <= 20 && request.resource.data.at is int;
+      }
+    }
+  }
+}

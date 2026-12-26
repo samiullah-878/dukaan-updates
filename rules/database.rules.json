@@ -1,0 +1,8 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "pub": { "$shop": { ".read": true, ".write": "auth != null && auth.uid === 'SbaO9ocIq2Q6W0oR0kznjKc5LEQ2'" } },
+    "rel": { "$app": { ".read": true, ".write": "auth != null && auth.uid === 'SbaO9ocIq2Q6W0oR0kznjKc5LEQ2'" } }
+  }
+}

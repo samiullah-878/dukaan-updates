@@ -1,0 +1,98 @@
+{
+ "hosting": [
+  {
+   "site": "asaan-dukaan",
+   "public": "gate",
+   "ignore": [
+    "firebase.json",
+    "**/.*",
+    "_headers"
+   ],
+   "headers": [
+    {
+     "source": "**",
+     "headers": [
+      {
+       "key": "Content-Security-Policy",
+       "value": "default-src 'none'; script-src 'self' blob: https://www.gstatic.com/firebasejs/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://dukaan-software-9a8bc-default-rtdb.asia-southeast1.firebasedatabase.app https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.gstatic.com/firebasejs/ http://127.0.0.1:47920; worker-src 'self'; manifest-src 'self' blob: data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+      },
+      {
+       "key": "X-Frame-Options",
+       "value": "DENY"
+      },
+      {
+       "key": "X-Content-Type-Options",
+       "value": "nosniff"
+      },
+      {
+       "key": "Referrer-Policy",
+       "value": "no-referrer"
+      },
+      {
+       "key": "Permissions-Policy",
+       "value": "camera=(self), microphone=(), geolocation=(), payment=()"
+      },
+      {
+       "key": "Strict-Transport-Security",
+       "value": "max-age=31536000"
+      },
+      {
+       "key": "Cache-Control",
+       "value": "no-cache"
+      }
+     ]
+    }
+   ],
+   "rewrites": [
+    {
+     "source": "**",
+     "destination": "/index.html"
+    }
+   ]
+  },
+  {
+   "site": "asaan-dukaan-panel",
+   "public": "panel",
+   "ignore": [
+    "firebase.json",
+    "**/.*",
+    "_headers"
+   ],
+   "headers": [
+    {
+     "source": "**",
+     "headers": [
+      {
+       "key": "Content-Security-Policy",
+       "value": "default-src 'none'; script-src 'self' https://www.gstatic.com/firebasejs/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://dukaan-software-9a8bc-default-rtdb.asia-southeast1.firebasedatabase.app wss://dukaan-software-9a8bc-default-rtdb.asia-southeast1.firebasedatabase.app https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.gstatic.com/firebasejs/ https://samiullah-878.github.io/dukaan-updates/; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+      },
+      {
+       "key": "X-Frame-Options",
+       "value": "DENY"
+      },
+      {
+       "key": "X-Content-Type-Options",
+       "value": "nosniff"
+      },
+      {
+       "key": "Referrer-Policy",
+       "value": "no-referrer"
+      },
+      {
+       "key": "Permissions-Policy",
+       "value": "camera=(self), microphone=(), geolocation=(), payment=()"
+      },
+      {
+       "key": "Strict-Transport-Security",
+       "value": "max-age=31536000"
+      },
+      {
+       "key": "Cache-Control",
+       "value": "no-cache"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

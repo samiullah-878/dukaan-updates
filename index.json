@@ -1,9 +1,9 @@
 [
  {
   "a": "garments",
-  "v": "1.7.0",
-  "h": "f1d14a1255201be037c87ce68096145558228ff473a88d04a8a5268eba89569a",
-  "f": "garments-1.7.0.json",
-  "note": "Nayi Sale screen: poori screen par fit · ⋮ mein sab chips · item ek hi line mein (10 tak ek screen par) · Minus = wapas wali item total se kam · hisaab hamesha saamne"
+  "v": "1.7.2",
+  "h": "35bd07ed05e90d2e02b35b16d624e76be0d6dcc232c2964fcbb92e602f167bac",
+  "f": "garments-1.7.2.json",
+  "note": "Discount ab Rs ya % dono mein; purane din ki sale (Kal, 7 din, mahina) bhi nazar aati hai"
  }
 ]

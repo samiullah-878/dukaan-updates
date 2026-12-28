@@ -1,9 +1,9 @@
 [
  {
   "a": "garments",
-  "v": "1.9.0",
-  "h": "7b4bc498762f7f337d12c52da7a384fe33a7213d55626f2c8079c8ca4ea0d93f",
-  "f": "garments-1.9.0.json",
-  "note": "Bill badlein (malik ka login): Sales mein bill kholein, peela \"Bill badlein\" dabayein. Item, tadad, rate, discount, cash ya khata sab badal sakta hai. Stock aur khata khud theek, bill number wahi"
+  "v": "1.9.1",
+  "h": "4c862aaf69f0c4f7ace4602a9e231b7079d9ed8b14061af5deea0d6d6b493815",
+  "f": "garments-1.9.1.json",
+  "note": "Khate ki entry badlein: khate mein koi bhi line dabayein, raqam, liya / diya, tareekh, tafseel ya khata theek karein. Transfer dono khaton mein ek saath badalta hai. Pichhli update ka \"Bill badlein\" bhi isi mein hai"
  }
 ]

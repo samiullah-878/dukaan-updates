@@ -1,9 +1,9 @@
 [
  {
   "a": "garments",
-  "v": "1.8.0",
-  "h": "20f3d1b8f6ad96562c0c1b5404e9e9a92ff0d4798bf5257281262d708f21f0b5",
-  "f": "garments-1.8.0.json",
-  "note": "Sales ki nayi screen: cash bill upar, khata bill neeche alag. Upar Kul sale = Cash mila + Udhaar. Bill par click karein to wahin khulta hai. Chart aur zyada bikne wale \"Hisaab\" mein"
+  "v": "1.9.0",
+  "h": "7b4bc498762f7f337d12c52da7a384fe33a7213d55626f2c8079c8ca4ea0d93f",
+  "f": "garments-1.9.0.json",
+  "note": "Bill badlein (malik ka login): Sales mein bill kholein, peela \"Bill badlein\" dabayein. Item, tadad, rate, discount, cash ya khata sab badal sakta hai. Stock aur khata khud theek, bill number wahi"
  }
 ]
